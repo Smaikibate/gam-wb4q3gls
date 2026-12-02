@@ -1,7 +1,7 @@
 :root{--bg:#0b0f14;--panel:#111820;--line:#1e293b;--text:#e2e8f0;--mut:#94a3b8;--cy:#22d3ee;--acc:#f472b6}
 *{box-sizing:border-box}
 html,body,#app{margin:0;height:100%;min-height:100vh;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;overflow:hidden}
-#stage{position:absolute;top:0;left:0;right:0;bottom:0;height:100%;min-height:100vh;background:linear-gradient(180deg,#0b111a 0%,#1a2332 100%)}
+#stage{position:fixed!important;top:0;left:0;right:0;bottom:0;width:100vw!important;height:100vh!important;z-index:1;background:linear-gradient(180deg,#0b111a 0%,#1a2332 100%)}
 main canvas{display:block!important;width:100%!important;height:100%!important;position:absolute;inset:0;touch-action:none}
 #topbar{position:absolute;top:0;left:0;right:0;height:52px;display:flex;align-items:center;padding:0 12px;background:rgba(11,15,20,.85);backdrop-filter:blur(8px);z-index:20;border-bottom:1px solid var(--line)}
 .ibtn{background:transparent;border:1px solid var(--line);color:var(--text);width:36px;height:36px;border-radius:8px;cursor:pointer;font-size:16px}
