@@ -1,6 +1,23 @@
 /* Global Aerospace Maintenance – Hangar UI. FOR TRAINING PURPOSES ONLY / САМО С ОБУЧИТЕЛНА ЦЕЛ. */
 "use strict";
 (function () {
+  // Force stage to full viewport height
+  function forceStage() {
+    var stage = document.getElementById("stage");
+    var app = document.getElementById("app");
+    if (stage) {
+      stage.style.position = "fixed";
+      stage.style.top = "0";
+      stage.style.left = "0";
+      stage.style.width = "100vw";
+      stage.style.height = "100vh";
+      stage.style.zIndex = "1";
+    }
+    if (app) app.style.height = "100vh";
+  }
+  forceStage();
+  setTimeout(forceStage, 200);
+  setTimeout(forceStage, 800);
   var $ = function (s) { return document.querySelector(s); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); };
   var D = GAMD, api = null;
