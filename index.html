@@ -17,6 +17,8 @@
 #gate input{padding:12px 16px;border-radius:10px;border:1px solid #334155;background:#1e293b;color:#fff;font-size:16px;width:240px;text-align:center}
 #gate button{padding:12px 24px;border-radius:10px;border:0;background:#22d3ee;color:#0b111a;font-weight:600;cursor:pointer}
 #gate .err{color:#fb7185;font-size:14px;min-height:20px}
+#consCab{position:absolute;right:16px;bottom:100px;width:100px;height:150px;background:#b91c1c;border:5px solid #7f1d1d;border-radius:10px;cursor:pointer;z-index:25;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 25px rgba(0,0,0,.5);color:#fff;font-weight:700;font-size:12px;text-align:center;line-height:1.2;transition:transform .12s}
+#consCab:active{transform:scale(.96)}
 </style>
 </head>
 <body>
@@ -30,6 +32,7 @@
 <div id="app" style="display:none">
   <header class="top">
     <div class="brand"><img src="icons/logo.svg" alt="" width="34" height="34"><div><b>Global Aerospace Maintenance</b><small id="crumb">Hangar</small></div></div>
+    <button class="ibtn" id="btnTrain" aria-label="Training Room" style="margin-right:8px">▶</button>
     <button class="ibtn" id="btnInfo" aria-label="Sources and about">i</button>
   </header>
   <div class="train" role="note"><span>FOR TRAINING PURPOSES ONLY</span><i>·</i><span lang="bg">САМО С ОБУЧИТЕЛНА ЦЕЛ</span></div>
@@ -40,7 +43,10 @@
     <div id="sugg" class="sugg hidden"></div>
     <div id="chips" class="chips"></div>
   </div>
-  <main id="stage"><div id="loader" class="loader"><div class="spin"></div><p>Opening the hangar…</p><small>For training purposes only · Само с обучителна цел</small></div></main>
+  <main id="stage" style="position:relative">
+    <div id="loader" class="loader"><div class="spin"></div><p>Opening the hangar…</p><small>For training purposes only · Само с обучителна цел</small></div>
+    <div id="consCab">CONSUMABLES<br>🧰</div>
+  </main>
   <nav class="dock" id="dock"></nav>
   <div id="toast" class="toast hidden"></div>
   <section id="sheet" class="sheet" aria-hidden="true"><div class="grab"></div><button class="sx" id="sx" aria-label="Close">×</button><div id="sheetBody" class="sbody"></div></section>
