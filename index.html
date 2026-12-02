@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#0b111a">
+<title>Global Aerospace Maintenance – Hangar</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand"><img src="icons/logo.svg" alt="" width="34" height="34"><div><b>Global Aerospace Maintenance</b><small id="crumb">Hangar</small></div></div>
+    <button class="ibtn" id="btnInfo" aria-label="Sources and about">i</button>
+  </header>
+  <div class="train" role="note"><span>FOR TRAINING PURPOSES ONLY</span><i>·</i><span lang="bg">САМО С ОБУЧИТЕЛНА ЦЕЛ</span></div>
+  <div class="search">
+    <div class="sbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="FIN e.g. 192MB, 197CB 198CB">
+      <button id="qx" class="qx hidden" aria-label="Clear">×</button></div>
+    <div id="sugg" class="sugg hidden"></div>
+    <div id="chips" class="chips"></div>
+  </div>
+  <main id="stage"><div id="loader" class="loader"><div class="spin"></div><p>Opening the hangar…</p><small>For training purposes only · Само с обучителна цел</small></div></main>
+  <nav class="dock" id="dock"></nav>
+  <div id="toast" class="toast hidden"></div>
+  <section id="sheet" class="sheet" aria-hidden="true"><div class="grab"></div><button class="sx" id="sx" aria-label="Close">×</button><div id="sheetBody" class="sbody"></div></section>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
