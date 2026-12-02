@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "note": "One record per aircraft (registration / MSN). Add a record here to make a new registration available in the 'New aircraft' flow. Every field is from a public source listed in 'sources'. Liveries are drawn procedurally (approximation for identification, training purposes) – no third-party photo or logo is embedded.",
+  "liveries": {
+    "eurowings-2015": {
+      "style": "eurowings",
+      "label": "Eurowings colour scheme (approximation)",
+      "colors": {
+        "base": "#f4f6f8",
+        "wine": "#a31b4d",
+        "wineDark": "#8d1742",
+        "blue": "#58b9e6",
+        "title": "#8f1c47",
+        "reg": "#14181d"
+      },
+      "title": "EUROWINGS",
+      "note": "Livery approximation for identification, training purposes. Generic lettering and colour blocks – the Eurowings logo and wordmark are trademarks of their owner and are not reproduced.",
+      "refs": [
+        {
+          "t": "Reference photo (colour/layout study only, not embedded): openspotter.org photo 52918",
+          "url": "https://www.openspotter.org/photos/52918",
+          "lic": "© Jürgen Hennings – reference only"
+        },
+        {
+          "t": "Reference photo (study only): openspotter.org photo 52366",
+          "url": "https://www.openspotter.org/index.php/photos/52366",
+          "lic": "© Christian Borchmann-Backhaus – reference only"
+        },
+        {
+          "t": "Reference photo (study only): openspotter.org photo 52370",
+          "url": "https://www.openspotter.org/index.php/photos/52370",
+          "lic": "© Christian Borchmann-Backhaus – reference only"
+        },
+        {
+          "t": "D-AGWC Airbus A319-132 Eurowings, Manchester (Wikimedia Commons)",
+          "url": "https://commons.wikimedia.org/wiki/File:D-AGWC_Airbus_A319-132_Eurowings,_Manchester.jpg",
+          "lic": "Ian Gratton, CC BY 2.0 – study only, not embedded"
+        },
+        {
+          "t": "airhistory.net photo list for D-AGWC (Germanwings 2016 / Eurowings 2020–2024)",
+          "url": "https://www.airhistory.net/registration/D-AGWC",
+          "lic": "photographers' copyright – reference only"
+        },
+        {
+          "t": "abpic.co.uk photo list for D-AGWC (Germanwings 2008–2015, Eurowings 2017–2026)",
+          "url": "https://abpic.co.uk/pictures/registration/D-AGWC",
+          "lic": "photographers' copyright – reference only"
+        }
+      ]
+    },
+    "plain-white": {
+      "style": "plain",
+      "label": "Plain white (livery not modelled yet)",
+      "colors": {
+        "base": "#f2f5f8",
+        "reg": "#14181d"
+      },
+      "note": "Generic white livery – this operator's colour scheme is not modelled yet."
+    }
+  },
+  "aircraft": {
+    "D-AGWC": {
+      "reg": "D-AGWC",
+      "msn": "2976",
+      "type": "a319",
+      "typeName": "Airbus A319-132",
+      "engines": {
+        "count": 2,
+        "model": "IAE V2524-A5",
+        "family": "V2500"
+      },
+      "tips": "fence",
+      "operator": "Eurowings",
+      "operatorNote": "Germanwings from 10 Jan 2007, Eurowings since Oct 2017",
+      "lessor": "SMBC",
+      "firstFlight": "2006-12-06",
+      "testReg": "D-AVYX",
+      "status": "active",
+      "livery": "eurowings-2015",
+      "history": [
+        {
+          "d": "2006-12-06",
+          "t": "First flight (test registration D-AVYX)"
+        },
+        {
+          "d": "2007-01-10",
+          "t": "Delivered to Germanwings"
+        },
+        {
+          "d": "2017-10",
+          "t": "Eurowings"
+        }
+      ],
+      "sources": [
+        {
+          "t": "Airfleets – Airbus A319 MSN 2976",
+          "url": "https://www.airfleets.fr/ficheapp/plane-a319-2976.htm"
+        },
+        {
+          "t": "openspotter.org – fleet entry",
+          "url": "https://www.openspotter.org/index.php/fleet/48057"
+        },
+        {
+          "t": "Planespotting.be – registration database",
+          "url": "https://www.planespotting.be/"
+        },
+        {
+          "t": "airhistory.net – D-AGWC",
+          "url": "https://www.airhistory.net/registration/D-AGWC"
+        }
+      ],
+      "panelSet": {
+        "note": "Panels shown = A319 + IAE V2500 + wingtip-fence set (V2500 oil/IDG door positions from AC 5-4-8). CFM56-only panel positions, the A320neo/LEAP missing-fastener set and the LZ-AOB tender zone panels are not shown for this aircraft.",
+        "include": [],
+        "exclude": [],
+        "tender": "none"
+      }
+    },
+    "LZ-AOB": {
+      "reg": "LZ-AOB",
+      "msn": "3188",
+      "type": "a319",
+      "typeName": "Airbus A319 (A319-111 / -112, sources differ)",
+      "engines": {
+        "count": 2,
+        "model": "CFM56-5B5/P or -5B6/P (sources differ)",
+        "family": "CFM56"
+      },
+      "tips": "fence",
+      "operator": "Government of the Republic of Bulgaria (VIP transport)",
+      "operatorNote": "Delivered new to Air Berlin as D-ABGF (Jul 2007), registered LZ-AOB in 2009",
+      "lessor": "",
+      "firstFlight": "2007-06-27",
+      "testReg": "D-AVYL",
+      "status": "active",
+      "livery": "plain-white",
+      "history": [
+        {
+          "d": "2007-06-27",
+          "t": "First flight (test registration D-AVYL)"
+        },
+        {
+          "d": "2007-07-09",
+          "t": "Delivered to Air Berlin as D-ABGF"
+        },
+        {
+          "d": "2009-05",
+          "t": "Registered LZ-AOB, Bulgarian government"
+        }
+      ],
+      "sources": [
+        {
+          "t": "Airfleets – Airbus A319 MSN 3188",
+          "url": "https://www.airfleets.fr/ficheapp/plane-a319-3188.htm"
+        },
+        {
+          "t": "airport-data.com – LZ-AOB",
+          "url": "https://airport-data.com/aircraft/LZ-AOB"
+        },
+        {
+          "t": "rzjets.net – LZ-AOB",
+          "url": "https://rzjets.net/aircraft/?sel=213845"
+        },
+        {
+          "t": "airhistory.net – LZ-AOB photo page",
+          "url": "https://www.airhistory.net/photo/760996/LZ-AOB"
+        },
+        {
+          "t": "Planespotting.be – LZ-AOB",
+          "url": "https://www.planespotting.be/index.php?image=1c4dd5554161de5a3f16a946e5ebb081&page=aircraft&registration=LZ-AOB"
+        }
+      ],
+      "panelSet": {
+        "note": "Panels shown = A319 + CFM56 + wingtip-fence set, plus the panel IDs/zones listed in the public Bulgarian SAO.BG tender for this very aircraft (SRC id SAO; positions approximate, zone level). Panel IDs that come from other aircraft's documents (e.g. the Slovak A319CJ tender, FAA AD) are not shown.",
+        "include": [],
+        "exclude": [],
+        "tender": "confirmed",
+        "sources": [
+          "SAO"
+        ]
+      }
+    }
+  }
+}

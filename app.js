@@ -61,6 +61,7 @@
   function crumb() {
     var t = "Hangar";
     if (S.fam) { var f = famById(S.fam); t += " › " + f.mfr.name + " › " + f.name; if (S.fam === "a320") t += " › " + D.VAR[S.variant].name; }
+    if (window.GAMNEW && S.fam === "a320") t += window.GAMNEW.suffix();
     $("#crumb").textContent = t;
   }
   function openFamily(id, mfr) {
@@ -70,6 +71,7 @@
     else { S.fam = null; renderDock(); crumb(); familyCard(id); if (api) api.familyView(f.mfr.id === "boeing" ? "b737" : f.mfr.id === "embraer" ? "ejet" : f.mfr.id === "atr" ? "atr600" : "a320"); }
   }
   function setVariant(k) {
+    if (window.GAMNEW && window.GAMNEW.current() && window.GAMNEW.current().ctx.variant !== k) window.GAMNEW.onManualVariant();
     if (k === S.variant && api) { api.familyView("a320"); return; }
     S.variant = k; renderDock(); crumb(); clearSearch(true);
     if (api) { api.setVariant(k); api.familyView("a320"); }
@@ -276,8 +278,8 @@
   }
   function zoneCard(tok, its) {
     var z3 = /^\d{3}$/.test(tok) ? tok : (tok + "000").slice(0, 3), ex = its.filter(function (x) { return x.kind !== "zone"; }).length, ap = its.length - ex;
-    var h = '<div class="stencil" style="' + (S.zoneSets[tok] ? "color:" + S.zoneSets[tok].color : "") + '">ZONE ' + esc(tok) + '</div><h2>' + its.length + ' panels in zone ' + esc(tok) + '</h2>';
-    h += '<div class="tags"><span class="tag">' + esc(D.ZONES[tok.charAt(0)] || "") + '</span><span class="tag">' + ex + ' exact / listed</span><span class="tag w">' + ap + ' approximate</span></div>';
+    var h = '<div class="stencil" style="' + (S.zoneSets[tok] ? "color:" + S.zoneSets[tok].color : "") + '">ZONE ' + esc(tok) + '</div><h2>' + its.length + ' panels · ' + esc(window.GAMH.zoneCategory(tok.charAt(0))) + '</h2>';
+    h += '<div class="tags"><span class="tag">' + esc(window.GAMH.zoneCategory(tok.charAt(0))) + '</span><span class="tag">' + ex + ' exact / listed</span><span class="tag w">' + ap + ' approximate</span></div>';
     h += '<p style="color:var(--mut)">Tap a panel to fly to it. “Approximate” = the panel ID and zone are public (tender), the position on the model is zone-level only.</p>';
     h += '<div class="list">' + its.slice().sort(function (p, q) { return p.fin < q.fin ? -1 : 1; }).map(function (x) { return '<button data-go="' + esc(x.fin) + '"><b>' + esc(x.fin) + '</b><span>' + esc(x.kind === "zone" ? "approximate position" : (x.pn.name || (x.fast && x.fast.name) || "")) + '</span><em>›</em></button>'; }).join("") + '</div>';
     h += '<h3>Source</h3>' + srcBox("SAO", "panel IDs + zones only · for training purposes") + srcBox("AH06", "major zones");
@@ -322,7 +324,7 @@
           onFamily: function (id) { openFamily(id); }
         });
         var sf = api.setFasteners; api.setFasteners = function (on) { api._fast = on; sf(on); };
-        window.GAMAPI = api; window.GAMUI = {runSearch: runSearch, openFamily: openFamily, setVariant: setVariant, closeSheet: closeSheet};
+        window.GAMAPI = api; window.GAMUI = {runSearch: runSearch, openFamily: openFamily, setVariant: setVariant, closeSheet: closeSheet, openSheet: openSheet, toast: toast, clearSearch: clearSearch, crumb: crumb, getVariant: function () { return S.variant; }};
         setTimeout(function () { $("#loader").classList.add("done"); }, 250);
       });
     };

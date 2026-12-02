@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "note": "Panel / FIN applicability per aircraft. An aircraft record (registration, MSN) resolves to type + engine family + wingtip device; each panel group is shown only when it applies. Positions and facts are from the public Airbus Aircraft Characteristics documents (AC, Rev 01 Jul 2026) – cited per rule. Training only.",
+  "engines": {
+    "CFM56": {"label": "CFM56-5A/-5B (CFM International)", "types": ["a318", "a319", "a320", "a321"], "nacelle": "cfm"},
+    "V2500": {"label": "IAE V2500-A5 (International Aero Engines)", "types": ["a319", "a320", "a321"], "nacelle": "iae"}
+  },
+  "tips": {
+    "fence": {"label": "Wingtip fences", "span": "34.10 m"},
+    "sharklet": {"label": "Sharklets", "span": "35.80 m"}
+  },
+  "engineSpecific": {
+    "437BL": {"CFM56": {"src": "AC 5-4-8 §1 (CFM56)"}, "V2500": {"p": {"a319": [10.64, -6.56, 1.22], "a320": [12.24, -6.56, 1.22], "a321": [16.5, -6.56, 1.22]}, "src": "AC 5-4-8 §4 (V2500)", "note": "V2500: gravity cap 1.22 m above ground; oil tank 28 l full / 23.5 l usable."}},
+    "447BL": {"CFM56": {"src": "AC 5-4-8 §1 (CFM56)"}, "V2500": {"p": {"a319": [10.64, 4.92, 1.22], "a320": [12.24, 4.92, 1.22], "a321": [16.5, 4.92, 1.22]}, "src": "AC 5-4-8 §4 (V2500)", "note": "V2500: gravity cap 1.22 m above ground; oil tank 28 l full / 23.5 l usable."}},
+    "438AR": {"CFM56": {"src": "AC 5-4-8 §2 (CFM56)"}, "V2500": {"p": {"a319": [11.04, -5.3, 0.75], "a320": [12.8, -5.42, 0.8], "a321": [17.06, -5.42, 0.8]}, "src": "AC 5-4-8 §5 (V2500)", "note": "V2500 IDG tank 4.10 l (CFM56: 5 l). The AC gives the V2500 IDG fill position but does not name the door FIN – the CFM56 FIN is shown."}},
+    "448AR": {"CFM56": {"src": "AC 5-4-8 §2 (CFM56)"}, "V2500": {"p": {"a319": [11.04, 6.14, 0.75], "a320": [12.8, 6.04, 0.8], "a321": [17.06, 6.04, 0.8]}, "src": "AC 5-4-8 §5 (V2500)", "note": "V2500 IDG tank 4.10 l (CFM56: 5 l). The AC gives the V2500 IDG fill position but does not name the door FIN – the CFM56 FIN is shown."}}
+  },
+  "groups": {
+    "fast": {"label": "A320neo missing-fastener set (LEAP-1A26 reference, third-party article)", "engines": ["LEAP-1A"], "types": ["a320"]},
+    "tender": {"label": "Tender / AD panel IDs – shown only for the aircraft whose public document lists them (panelSet.sources)", "types": ["a319"]}
+  },
+  "differences": [
+    {"when": {"engine": "V2500"}, "text": "V2500 nacelle: round, near-cylindrical cowl with a long thrust-reverser section; nacelle low point 0.78 m above ground (A319 nominal) vs 0.60 m for CFM56 – the V2500 sits higher.", "src": "AC 2-3-0 ground clearances (A319, Jul 2026)"},
+    {"when": {"engine": "CFM56"}, "text": "CFM56 nacelle: flattened lower inlet lip, tapering aft cowl; nacelle low point 0.60 m above ground (A319 nominal).", "src": "AC 2-3-0 ground clearances (A319, Jul 2026)"},
+    {"when": {"engine": "V2500"}, "text": "Oil servicing differs: V2500 engine oil tank 28 l (23.5 l usable) vs CFM56 19.6 l (9.46 l usable); IDG tank 4.1 l vs 5 l. Door FIN 437BL/447BL is the same, but its position moves forward by ~0.9 m.", "src": "AC 5-4-8 (A319/A320/A321)"},
+    {"when": {"tips": "fence"}, "text": "Wingtip fences: span 34.10 m. Sharklet aircraft have 35.80 m span – the fence/sharklet choice is per aircraft.", "src": "AC 2-2-0 / 2-3-0"},
+    {"when": {"tips": "sharklet"}, "text": "Sharklets: span 35.80 m (wingtip-fence aircraft: 34.10 m).", "src": "AC 2-2-0 / 2-3-0"}
+  ]
+}
