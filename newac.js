@@ -126,10 +126,35 @@
 
   /* ---------- wiring ---------- */
   function boot() {
-    var top = document.querySelector(".top"); if (!top || $("#btnNew")) return;
-    var b = document.createElement("button"); b.id = "btnNew"; b.className = "newbtn"; b.type = "button"; b.setAttribute("aria-label", "New aircraft"); b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>New aircraft</span>';
-    var info = $("#btnInfo"); top.insertBefore(b, info); b.addEventListener("click", openDlg);
-    $("#sheet").addEventListener("click", function (e) { var z = e.target.closest("[data-zq]"); if (z) { var q = z.dataset.zq; $("#q").value = q; window.GAMUI.runSearch(q); } });
+    var top = document.querySelector(".top");
+    var b = $("#btnNew");
+    if (!b && top) {
+      b = document.createElement("button");
+      b.id = "btnNew";
+      b.className = "newbtn";
+      b.type = "button";
+      b.setAttribute("aria-label", "New aircraft");
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>New aircraft</span>';
+      var info = $("#btnInfo");
+      if (info) top.insertBefore(b, info); else top.appendChild(b);
+    }
+    if (b && !b._wired) {
+      b._wired = true;
+      b.addEventListener("click", openDlg);
+    }
+    var sheet = $("#sheet");
+    if (sheet && !sheet._wiredZone) {
+      sheet._wiredZone = true;
+      sheet.addEventListener("click", function (e) {
+        var z = e.target.closest("[data-zq]");
+        if (z) {
+          var q = z.dataset.zq;
+          var qInput = $("#q");
+          if (qInput) qInput.value = q;
+          if (window.GAMUI && window.GAMUI.runSearch) window.GAMUI.runSearch(q);
+        }
+      });
+    }
     load();
   }
   window.GAMNEW = {
