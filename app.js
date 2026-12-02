@@ -438,14 +438,41 @@
 
   /* ---------- Consumables Cabinet ---------- */
   var CONSUMABLES = [
-    {name: "AeroShell Grease 33", pn: "SAE AMS 3052 / BMS 3-33", desc: "General purpose aircraft grease. Temp range -73°C to +121°C. Used on landing gear, flight controls, doors.", img: ""},
-    {name: "AeroShell Fluid 41", pn: "MIL-PRF-5606", desc: "Hydraulic fluid (mineral). Used in A320 hydraulic systems (Blue/Green/Yellow).", img: ""},
-    {name: "AeroShell Oil 500", pn: "MIL-PRF-23699", desc: "Synthetic turbine oil for CFM56 / IAE engines.", img: ""},
-    {name: "LPS 1", pn: "LPS 1", desc: "Grease-free lubricant / penetrant. Common in line maintenance.", img: ""},
+    {name: "AeroShell Grease 33", pn: "MIL-PRF-23827C Type I / BMS 3-33 / AMS 3052", desc: "Universal airframe grease. Lithium complex, synthetic. -73°C to +121°C. For nearly all airframe points.", img: ""},
+    {name: "AeroShell Grease 64", pn: "MIL-G-21164D / DEF STAN 91-57", desc: "Extreme pressure airframe grease with 5% MoS2. Based on Grease 33. For high-load points.", img: ""},
+    {name: "AeroShell Grease 22", pn: "MIL-PRF-81322G / DOD-G-24508A", desc: "Versatile multipurpose grease. Clay-thickened synthetic. High load and temperature.", img: ""},
+    {name: "AeroShell Grease 7", pn: "MIL-PRF-23827C Type II", desc: "Advanced multipurpose airframe grease. Synthetic diester. -73°C to +149°C.", img: ""},
+    {name: "AeroShell Grease 5", pn: "MIL-G-3545C", desc: "Wheel bearing and engine accessory grease. High load, water resistant. -23°C to +177°C.", img: ""},
+    {name: "AeroShell Grease 6", pn: "MIL-PRF-24139A", desc: "General purpose airframe grease. Mineral Microgel.", img: ""},
+    {name: "AeroShell Grease 14", pn: "MIL-G-25537C", desc: "Leading multipurpose helicopter grease.", img: ""},
+    {name: "AeroShell Grease 58", pn: "SAE AMS3058 / AIMS 09-06-003", desc: "Advanced wheel bearing grease. Excellent against salt water and de-icing fluids.", img: ""},
+    {name: "AeroShell Fluid 41", pn: "MIL-PRF-5606J / DEF STAN 91-48 Superclean", desc: "Mineral hydraulic fluid, dyed red. Super-clean. For landing gear and hydraulic systems.", img: ""},
+    {name: "AeroShell Fluid 31", pn: "MIL-PRF-83282D / NATO H-537", desc: "Synthetic hydrocarbon hydraulic fluid. Fire-resistant, high flash point.", img: ""},
+    {name: "AeroShell Fluid 61", pn: "MIL-PRF-46170E Type I / NATO H-544", desc: "Fire-resistant preservative grade synthetic hydraulic fluid.", img: ""},
+    {name: "AeroShell Landing Gear Fluid (LGF)", pn: "BMS 3-32C Type II", desc: "Yellow mineral landing gear fluid with extreme pressure additives.", img: ""},
+    {name: "AeroShell Fluid 3", pn: "MIL-PRF-7870E / NATO O-142", desc: "General purpose mineral lubricating oil. Low temperature, corrosion inhibited.", img: ""},
+    {name: "AeroShell Fluid 12", pn: "MIL-PRF-6085E / NATO O-147", desc: "Synthetic ester oil for aircraft instruments. Low volatility.", img: ""},
+    {name: "AeroShell Turbine Oil 500", pn: "MIL-PRF-23699G Grade STD", desc: "Synthetic turbine oil for CFM56 and IAE engines.", img: ""},
+    {name: "AeroShell Turbine Oil 560", pn: "MIL-PRF-23699G Grade HTS / SAE AS5780", desc: "High thermal stability turbine oil. Third generation.", img: ""},
+    {name: "AeroShell Turbine Oil 390", pn: "DEF STAN 91-94", desc: "3 mm²/s synthetic diester turbine oil.", img: ""},
+    {name: "AeroShell Ascender", pn: "SAE AS5780D Grade HPC / MIL-PRF-23699G HTS", desc: "High performance turbine oil.", img: ""},
+    {name: "Skydrol LD-4", pn: "AS1241 Type IV", desc: "Phosphate ester hydraulic fluid. Fire-resistant. Common on commercial aircraft.", img: ""},
+    {name: "Skydrol 500B-4", pn: "AS1241", desc: "Phosphate ester hydraulic fluid.", img: ""},
+    {name: "Mobil HyJet IV-A Plus", pn: "AS1241D Type IV Class 1", desc: "Phosphate ester hydraulic fluid.", img: ""},
+    {name: "Ardrox 1900D", pn: "Ardrox 1900D", desc: "Multi-purpose heavy-duty alkaline aircraft cleaner. Thixotropic.", img: ""},
+    {name: "Ardrox 5503", pn: "Ardrox 5503", desc: "General purpose non-chlorinated degreaser. Fast evaporating.", img: ""},
     {name: "Ardrox 3965", pn: "Ardrox 3965", desc: "Aircraft exterior cleaner / degreaser.", img: ""},
-    {name: "Bonderite M-CR 1200S", pn: "Alodine 1200S", desc: "Chromate conversion coating for aluminum.", img: ""},
-    {name: "Scotch-Weld EC-2216", pn: "EC-2216", desc: "Epoxy adhesive for structural repairs.", img: ""},
-    {name: "Molykote 33", pn: "Molykote 33", desc: "Extreme low temperature grease.", img: ""}
+    {name: "Ardrox AV30", pn: "Ardrox AV30", desc: "Corrosion inhibiting compound (CIC).", img: ""},
+    {name: "LPS 1", pn: "LPS 1", desc: "Premium dry film lubricant / penetrant. Grease-free. Safe on paint.", img: ""},
+    {name: "LPS 3", pn: "LPS 3", desc: "Premier rust inhibitor. Protects up to 2 years indoors.", img: ""},
+    {name: "3M Scotch-Weld EC-2216", pn: "EC-2216", desc: "Two-part epoxy adhesive for structural repairs. Room temperature cure.", img: ""},
+    {name: "3M Scotch-Weld DP420", pn: "DP420", desc: "High performance structural epoxy adhesive.", img: ""},
+    {name: "Naftoseal MC-236", pn: "Naftoseal MC-236", desc: "Fuel tank / fuselage sealant.", img: ""},
+    {name: "Bonderite M-CR 1200S (Alodine 1200S)", pn: "Alodine 1200S", desc: "Chromate conversion coating for aluminum. Corrosion resistant.", img: ""},
+    {name: "Molykote 33", pn: "Molykote 33", desc: "Extreme low temperature grease. Silicone based.", img: ""},
+    {name: "ACF-50", pn: "ACF-50", desc: "Anti-corrosion formula. Lubricant and protectant.", img: ""},
+    {name: "Cor-Ban 23", pn: "Cor-Ban 23", desc: "Corrosion inhibiting compound.", img: ""},
+    {name: "WD-40", pn: "WD-40", desc: "Multi-use lubricant and penetrant. Common in line maintenance.", img: ""}
   ];
   function openConsumables() {
     var h = '<h2>Consumables Cabinet</h2>';
@@ -509,7 +536,9 @@
     });
     openSheet(h + DISC);
   }
-  document.getElementById("btnTrain").addEventListener("click", openTrain);
+  var btnTrain = document.getElementById("btnTrain");
+  if (btnTrain) btnTrain.addEventListener("click", openTrain);
+  else console.warn("btnTrain not found");
 
   /* ---------- boot ---------- */
   renderDock(); crumb();
