@@ -511,8 +511,12 @@
           var canvas = document.querySelector("canvas");
           var stage = $("#stage");
           if (canvas && stage) {
-            canvas.style.width = "100%";
-            canvas.style.height = "100%";
+            var w = stage.clientWidth || window.innerWidth;
+            var h = stage.clientHeight || window.innerHeight;
+            canvas.style.width = w + "px";
+            canvas.style.height = h + "px";
+            canvas.width = w;
+            canvas.height = h;
             if (api && api.resize) api.resize();
             window.dispatchEvent(new Event("resize"));
           }
