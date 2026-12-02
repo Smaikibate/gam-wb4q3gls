@@ -1,5 +1,5 @@
 /* GAM Hangar service worker – offline cache. */
-var CACHE = "gam-hangar-v2";
+var CACHE = "gam-hangar-v3";
 var CORE = ["./", "index.html", "styles.css", "app.js", "data.js", "manifest.webmanifest", "icons/logo.svg", "icons/icon-192.png", "fonts/Inter-latin.woff2", "fonts/Inter-cyrillic.woff2", "fonts/Inter-latin-ext.woff2"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener("activate", function (e) { e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); })); });

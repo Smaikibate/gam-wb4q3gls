@@ -5,6 +5,23 @@
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); };
   var D = GAMD, api = null;
   D.SAOSET = {}; if (D.SAOZ) Object.keys(D.SAOZ).forEach(function (z) { D.SAOZ[z].split(".").forEach(function (l) { D.SAOSET[z + l] = 1; }); });
+  function pnlMeta(fin) {
+    var e = (D.PNLSRC && D.PNLSRC[fin]) || {}, src = e.src && e.src.length ? e.src.slice() : (D.SAOSET[fin] ? ["SAO"] : []);
+    return {src: src, ac: e.ac && e.ac.length ? e.ac.slice() : (src.length ? ["a319"] : []), name: e.name || ""};
+  }
+  function acLabel(ac) { return (ac || []).map(function (k) { return (D.VAR[k] && D.VAR[k].name) || k; }).join(" · "); }
+  function srcList(fin, extra) {
+    var m = pnlMeta(fin), h = "", seen = {};
+    m.src.forEach(function (k) { if (D.SRC[k] && !seen[k]) { seen[k] = 1; h += srcBox(k); } });
+    (extra || []).forEach(function (k) { if (D.SRC[k] && !seen[k]) { seen[k] = 1; h += srcBox(k); } });
+    return h;
+  }
+  function acTag(fin) {
+    var m = pnlMeta(fin); if (!m.ac.length) return "";
+    var here = m.ac.indexOf(S.variant) >= 0;
+    return '<span class="tag' + (here ? "" : " w") + '">' + (here ? "Listed for " : "Source aircraft: ") + esc(acLabel(m.ac)) + "</span>";
+  }
+
   var S = {mfr: "airbus", fam: null, variant: "a320", search: []};
   var PAL = ["#22d3ee", "#f472b6", "#a3e635", "#fbbf24", "#a78bfa", "#fb7185", "#34d399", "#60a5fa", "#f97316", "#e879f9"];
 
@@ -117,19 +134,21 @@
       h += '<p>Position on the model is <b>schematic</b> (from the article diagram).</p><h3>Source</h3>' + srcBox("AHFAST");
     } else if (it.kind === "zone") {
       var zn = it.fin.slice(0, 3), sib = api.items().filter(function (x) { return x.fin !== it.fin && x.fin.slice(0, 3) === zn; });
-      h += '<div class="tags"><span class="tag">' + esc(zoneText(it.fin).split(" – ")[0]) + '</span><span class="tag">' + esc(D.ZONES[zn.charAt(0)] || "") + '</span><span class="tag w">approximate position</span></div>';
+      var meta = pnlMeta(it.fin);
+      if (meta.name) h = h.replace(esc(pn.name || (it.fast ? it.fast.name : "")), esc(meta.name));
+      h += '<div class="tags"><span class="tag">' + esc(zoneText(it.fin).split(" – ")[0]) + '</span><span class="tag">' + esc(D.ZONES[zn.charAt(0)] || "") + '</span><span class="tag w">approximate position</span>' + acTag(it.fin) + (meta.src.length > 1 ? '<span class="tag">' + meta.src.length + ' public sources</span>' : '') + '</div>';
       h += '<h3>Where to look</h3><div class="look"><div><b>Zone</b><span>Zone <b>' + esc(zn) + '</b> · ' + esc(D.ZONES[zn.charAt(0)] || "") + '. Search <b>' + esc(zn) + '</b> to light up every panel of this zone.</span></div><div><b>AMM</b><span>Chapter <b>06</b> – access doors &amp; panels: locate <b>' + esc(it.fin) + '</b>.</span></div></div>';
-      h += '<p>This panel ID and its zone are listed in a public Bulgarian government tender for an Airbus A319. The tender gives no drawing, so the marking sits inside the <b>zone area</b> – <b>position approximate</b>. Check the real position on the aircraft.</p>';
+      h += '<p>The panel ID and zone come from public official documents (government tender and/or airworthiness directive). Those documents give no drawing, so the marking sits inside the <b>zone area</b> – <b>position approximate</b>. Check the real position on the aircraft. Source aircraft: <b>' + esc(acLabel(meta.ac) || "A319") + '</b>' + (meta.ac.indexOf(S.variant) < 0 ? " – confirm this panel exists on the " + esc(D.VAR[S.variant].name) + "." : ".") + '</p>';
       h += '<h3>FIN decoded</h3><p>' + decode(it.fin).map(esc).join("<br>") + '</p>';
       if (sib.length) h += '<h3>Other panels in zone ' + esc(zn) + ' (' + sib.length + ')</h3><div class="chipsrow">' + sib.slice(0, 40).map(function (x) { return '<button data-go="' + esc(x.fin) + '">' + esc(x.fin) + '</button>'; }).join("") + (sib.length > 40 ? '<span class="more">+' + (sib.length - 40) + ' more – search the zone</span>' : '') + '</div>';
-      h += '<h3>Source</h3>' + srcBox("SAO", "panel ID + zone only · for training purposes") + srcBox("ATA", "FIN letter convention");
+      h += '<h3>Source</h3>' + srcList(it.fin) + srcBox("ATA", "FIN letter convention");
     } else if (it.kind === "door") {
       var d = it.door;
       h += '<div class="tags"><span class="tag">ATA 52 · Doors</span><span class="tag">Zone ' + esc(it.fin) + '</span></div>';
       h += '<table class="kv"><tr><td>Door location aft of nose (AC 2-7-0)</td><td><b>' + d[1].toFixed(2) + ' m</b></td></tr></table>';
-      h += '<p>Doors are a zone in themselves – only the zone number is used (AviationHunt ATA 06).</p><h3>Source</h3>' + srcBox(D.VAR[S.variant].ac, "2-7-0 door location") + srcBox("AH06");
+      h += '<p>Doors are a zone in themselves – only the zone number is used (AviationHunt ATA 06).</p><h3>Source</h3>' + srcBox(D.VAR[S.variant].ac, "2-7-0 door location") + srcBox("AH06") + srcBox("SAO") + srcBox("SKAMP") + srcBox("FAA080420");
     }
-    if (it.kind !== "zone" && D.SAOSET && D.SAOSET[it.fin]) h += srcBox("SAO", "this panel ID is also listed in the tender");
+    if (it.kind !== "zone") { var mx = pnlMeta(it.fin); if (mx.src.length) h += srcList(it.fin); if (mx.ac.length) h += "<p style=\"color:var(--mut);font-size:12px\">Source aircraft: " + esc(acLabel(mx.ac)) + ".</p>"; }
     openSheet(h + DISC, peek);
   }
 
@@ -191,7 +210,7 @@
   function about() {
     var h = '<h2>About this app</h2><p><b>Global Aerospace Maintenance – Hangar</b> is a private test build for training. Open the hangar, pick a family, tap or search a FIN and the panel lights up on the 3D model with its stencilled reference.</p>';
     h += '<h3>Rules for the data</h3><p>Only free public sources are used, and every item cites its document, revision and link. The app does <b>not</b> contain IPC part numbers, AMM/IPC/SRM pages, airnavX content, OSD/MMEL text or training-manual data. If no public source gives a value, it is left out.</p>';
-    h += '<h3>Main sources</h3>'; ["AC320", "AC318", "AC319", "AC321", "ACIDX", "FAA28", "EASA64", "EASAE003", "ARFFCAT", "AH06", "AHFAST", "BOEIDX", "EMBE2", "ATR600"].forEach(function (k) { h += srcBox(k); });
+    h += '<h3>Main sources</h3>'; ["AC320", "AC318", "AC319", "AC321", "ACIDX", "FAA28", "EASA64", "EASAE003", "ARFFCAT", "AH06", "AHFAST", "SAO", "SKAMP", "FAA080420", "BOEIDX", "EMBE2", "ATR600"].forEach(function (k) { h += srcBox(k); });
     h += '<p style="color:var(--mut);font-size:12px">Model: schematic three.js geometry scaled to AC dimensions – not an OEM drawing. three.js © MIT licence.</p>';
     openSheet(h + DISC);
   }
