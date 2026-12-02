@@ -518,6 +518,19 @@
     s.onload = function () {
       (document.fonts && document.fonts.load ? Promise.all([document.fonts.load("800 64px Inter"), document.fonts.load("700 32px Inter")]) : Promise.resolve()).catch(function () {}).then(function () {
         api = window.GAMH.mount($("#stage"), {
+          // Smooth controls
+          onReady: function() {
+            setTimeout(function() {
+              if (window.GAMH && window.GAMH.controls) {
+                var c = window.GAMH.controls;
+                c.enableDamping = true;
+                c.dampingFactor = 0.08;
+                c.rotateSpeed = 0.4;
+                c.zoomSpeed = 0.6;
+                c.panSpeed = 0.5;
+              }
+            }, 300);
+          },
           data: D, variant: S.variant,
           onPick: function (it) { api.focus([{item: it, color: "#22d3ee"}]); $("#chips").innerHTML = '<button class="chip" style="--c:#22d3ee" data-c="' + esc(it.fin) + '"><i></i>' + esc(it.fin) + '</button>'; S.search = [{item: it, color: "#22d3ee"}]; if (S.fam !== "a320") { S.fam = "a320"; renderDock(); crumb(); } panelCard(it, true); },
           onFamily: function (id) { openFamily(id); }
