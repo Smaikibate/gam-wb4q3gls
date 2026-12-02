@@ -4,6 +4,7 @@
   var $ = function (s) { return document.querySelector(s); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); };
   var D = GAMD, api = null;
+  D.SAOSET = {}; if (D.SAOZ) Object.keys(D.SAOZ).forEach(function (z) { D.SAOZ[z].split(".").forEach(function (l) { D.SAOSET[z + l] = 1; }); });
   var S = {mfr: "airbus", fam: null, variant: "a320", search: []};
   var PAL = ["#22d3ee", "#f472b6", "#a3e635", "#fbbf24", "#a78bfa", "#fb7185", "#34d399", "#60a5fa", "#f97316", "#e879f9"];
 
@@ -114,12 +115,21 @@
       h += '<h3>Missing-fastener rule</h3><p>' + esc(r.rule) + '</p><h3>Interval</h3><p>' + esc(r.interval) + '</p>';
       h += '<h3>Where to look</h3><div class="look"><div><b>AMM</b><span>Chapter <b>06</b> – panel ' + esc(r.fin) + (r.refs && r.refs.length ? '; references named in the article: <b>' + r.refs.map(esc).join(", ") + '</b>' : '') + '</span></div><div><b>SRM</b><span>Allowable damage / high-speed tape per your current SRM.</span></div></div>';
       h += '<p>Position on the model is <b>schematic</b> (from the article diagram).</p><h3>Source</h3>' + srcBox("AHFAST");
+    } else if (it.kind === "zone") {
+      var zn = it.fin.slice(0, 3), sib = api.items().filter(function (x) { return x.fin !== it.fin && x.fin.slice(0, 3) === zn; });
+      h += '<div class="tags"><span class="tag">' + esc(zoneText(it.fin).split(" – ")[0]) + '</span><span class="tag">' + esc(D.ZONES[zn.charAt(0)] || "") + '</span><span class="tag w">approximate position</span></div>';
+      h += '<h3>Where to look</h3><div class="look"><div><b>Zone</b><span>Zone <b>' + esc(zn) + '</b> · ' + esc(D.ZONES[zn.charAt(0)] || "") + '. Search <b>' + esc(zn) + '</b> to light up every panel of this zone.</span></div><div><b>AMM</b><span>Chapter <b>06</b> – access doors &amp; panels: locate <b>' + esc(it.fin) + '</b>.</span></div></div>';
+      h += '<p>This panel ID and its zone are listed in a public Bulgarian government tender for an Airbus A319. The tender gives no drawing, so the marking sits inside the <b>zone area</b> – <b>position approximate</b>. Check the real position on the aircraft.</p>';
+      h += '<h3>FIN decoded</h3><p>' + decode(it.fin).map(esc).join("<br>") + '</p>';
+      if (sib.length) h += '<h3>Other panels in zone ' + esc(zn) + ' (' + sib.length + ')</h3><div class="chipsrow">' + sib.slice(0, 40).map(function (x) { return '<button data-go="' + esc(x.fin) + '">' + esc(x.fin) + '</button>'; }).join("") + (sib.length > 40 ? '<span class="more">+' + (sib.length - 40) + ' more – search the zone</span>' : '') + '</div>';
+      h += '<h3>Source</h3>' + srcBox("SAO", "panel ID + zone only · for training purposes") + srcBox("ATA", "FIN letter convention");
     } else if (it.kind === "door") {
       var d = it.door;
       h += '<div class="tags"><span class="tag">ATA 52 · Doors</span><span class="tag">Zone ' + esc(it.fin) + '</span></div>';
       h += '<table class="kv"><tr><td>Door location aft of nose (AC 2-7-0)</td><td><b>' + d[1].toFixed(2) + ' m</b></td></tr></table>';
       h += '<p>Doors are a zone in themselves – only the zone number is used (AviationHunt ATA 06).</p><h3>Source</h3>' + srcBox(D.VAR[S.variant].ac, "2-7-0 door location") + srcBox("AH06");
     }
+    if (it.kind !== "zone" && D.SAOSET && D.SAOSET[it.fin]) h += srcBox("SAO", "this panel ID is also listed in the tender");
     openSheet(h + DISC, peek);
   }
 
@@ -154,7 +164,9 @@
   }
   function panelList() {
     if (!api) return; var its = api.items(), groups = {}, h = '<h2>' + D.VAR[S.variant].name + ' · panels in 3D</h2><p style="color:var(--mut)">' + its.length + ' marked items. Tap one to fly to it.</p>';
-    its.forEach(function (it) { var g = it.kind === "fast" ? "Missing-fastener panels (AviationHunt)" : it.kind === "door" ? "Doors (zone numbers)" : it.kind === "schem" ? "Public FIN · schematic position" : (it.pn.sys || "Other"); (groups[g] = groups[g] || []).push(it); });
+    var zcount = {}, nz = 0; its.forEach(function (it) { if (it.kind === "zone") { var z = it.fin.slice(0, 3); zcount[z] = (zcount[z] || 0) + 1; nz++; } });
+    if (nz) { h += '<div class="grp">Zones with tender panels (' + nz + ' panels) – tap a zone</div><div class="list">'; Object.keys(zcount).sort().forEach(function (z) { h += '<button data-go="' + z + '"><b>' + z + '</b><span>' + zcount[z] + ' approximate + listed panels · ' + esc(D.ZONES[z.charAt(0)] || "") + '</span><em>›</em></button>'; }); h += '</div>'; }
+    its.forEach(function (it) { if (it.kind === "zone") return; var g = it.kind === "fast" ? "Missing-fastener panels (AviationHunt)" : it.kind === "door" ? "Doors (zone numbers)" : it.kind === "schem" ? "Public FIN · schematic position" : (it.pn.sys || "Other"); (groups[g] = groups[g] || []).push(it); });
     Object.keys(groups).forEach(function (g) {
       h += '<div class="grp">' + esc(g) + '</div><div class="list">';
       groups[g].forEach(function (it) { h += '<button data-go="' + esc(it.fin) + '"><b>' + esc(it.fin) + '</b><span>' + esc(it.pn.name || (it.fast && it.fast.name) || "") + '</span><em>›</em></button>'; });
@@ -195,7 +207,8 @@
     $("#qx").classList.toggle("hidden", !qi.value);
     var toks = qi.value.toUpperCase().split(/[\s,;+]+/), last = toks[toks.length - 1];
     if (!last || last.length < 2) { $("#sugg").classList.add("hidden"); return; }
-    var seen = {}, m = allFins().filter(function (x) { if (seen[x.fin] || x.fin.indexOf(last) !== 0) return false; seen[x.fin] = 1; return true; }).slice(0, 8);
+    var zsug = []; if (/^\d{2,3}$/.test(last) && api) { var zn2 = zoneItems(last).length; if (zn2) zsug.push({fin: last, name: "ZONE " + last + " · " + zn2 + " panels"}); }
+    var seen = {}, m = zsug.concat(allFins().filter(function (x) { if (seen[x.fin] || x.fin.indexOf(last) !== 0) return false; seen[x.fin] = 1; return true; }).slice(0, 8));
     if (!m.length) { $("#sugg").classList.add("hidden"); return; }
     $("#sugg").innerHTML = m.map(function (x) { return '<button data-s="' + esc(x.fin) + '"><b>' + esc(x.fin) + '</b><span>' + esc(x.name) + '</span></button>'; }).join("");
     $("#sugg").classList.remove("hidden");
@@ -207,30 +220,49 @@
   qi.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("#sugg").classList.add("hidden"); runSearch(qi.value); qi.blur(); } });
   $("#qx").addEventListener("click", function () { clearSearch(); qi.focus(); });
   function clearSearch(keepText) { if (!keepText) { qi.value = ""; $("#qx").classList.add("hidden"); } $("#sugg").classList.add("hidden"); $("#chips").innerHTML = ""; S.search = []; if (api) api.clear(); }
+  function zoneTok(t) { return /^\d{2,3}$/.test(t) || /^\d{3}[A-Z]$/.test(t); }
+  function zonePrefix(t) { return /^\d{3}$/.test(t) ? t.replace(/0+$/, "") : t; }
+  function zoneItems(t) { var p = zonePrefix(t); if (!p) return []; return api.items().filter(function (x) { return x.fin.indexOf(p) === 0; }); }
   function runSearch(q) {
     var toks = q.toUpperCase().split(/[\s,;+]+/).filter(Boolean); if (!toks.length || !api) return;
     if (S.fam !== "a320") { S.fam = "a320"; S.mfr = "airbus"; renderDock(); crumb(); }
-    var items = api.items(), found = [], unknown = [], tbd = [], seen = {};
+    var items = api.items(), found = [], unknown = [], tbd = [], seen = {}, zones = [], inFound = {}, ci = 0;
+    S.zoneSets = {};
     toks.forEach(function (t) {
       if (seen[t]) return; seen[t] = 1;
+      var zi = zoneTok(t) ? zoneItems(t) : [];
+      if (zi.length) { var col = PAL[ci++ % PAL.length]; zones.push({tok: t, items: zi, color: col}); S.zoneSets[t] = {items: zi, color: col}; zi.forEach(function (it) { if (!inFound[it.fin]) { inFound[it.fin] = 1; found.push({item: it, color: col}); } }); return; }
       var it = items.filter(function (x) { return x.fin === t; })[0];
-      if (it) found.push({item: it, color: PAL[found.length % PAL.length]});
+      if (it) { if (!inFound[t]) { inFound[t] = 1; found.push({item: it, color: PAL[ci++ % PAL.length]}); } }
       else { var n = D.NOPOS.filter(function (x) { return x.fin === t; })[0]; if (n) tbd.push(n); else unknown.push(t); }
     });
     S.search = found;
-    var ch = found.map(function (f) { return '<button class="chip" style="--c:' + f.color + '" data-c="' + esc(f.item.fin) + '"><i></i>' + esc(f.item.fin) + '</button>'; }).join("");
+    var zset = {}; zones.forEach(function (z) { z.items.forEach(function (it) { zset[it.fin] = 1; }); });
+    var ch = zones.map(function (z) { return '<button class="chip" style="--c:' + z.color + '" data-zc="' + esc(z.tok) + '"><i></i>Zone ' + esc(z.tok) + ' · ' + z.items.length + '</button>'; }).join("");
+    ch += found.filter(function (f) { return !zset[f.item.fin]; }).map(function (f) { return '<button class="chip" style="--c:' + f.color + '" data-c="' + esc(f.item.fin) + '"><i></i>' + esc(f.item.fin) + '</button>'; }).join("");
     ch += tbd.concat(unknown.map(function (u) { return {fin: u}; })).map(function (u) { return '<button class="chip zone" style="--c:#f472b6" data-z="' + esc(u.fin) + '"><i></i>' + esc(u.fin) + ' ?</button>'; }).join("");
     $("#chips").innerHTML = ch;
     if (found.length) {
       api.focus(found);
-      if (found.length === 1) panelCard(found[0].item, true); else { closeSheet(); toast("<b>" + found.length + " panels</b> highlighted in different colours. Tap a chip to fly to one.", 3200); }
+      if (zones.length === 1 && toks.length === 1 && zones[0].items.length > 1) zoneCard(zones[0].tok, zones[0].items);
+      else if (found.length === 1) panelCard(found[0].item, true);
+      else { closeSheet(); toast("<b>" + found.length + " panels</b> highlighted" + (zones.length ? " (" + zones.length + " zone" + (zones.length > 1 ? "s" : "") + ", one colour each)" : " in different colours") + ". Tap a chip to fly to it.", 3200); }
       if (unknown.length || tbd.length) toast(unknownMsg(unknown, tbd), 6000);
     } else if (tbd.length) { api.engine(tbd[0].eng, tbd[0].fin + " · engine " + tbd[0].eng + " (position TBD in AC)"); tbdCard(tbd[0]); }
     else if (unknown.length) {
       var u = unknown[0];
       if (/^\d{3}/.test(u)) { api.zone(u, u + " → zone " + u.slice(0, 3) + " · " + (D.ZONES[u.charAt(0)] || "") + " (approx.)"); unknownCard(u); }
-      else toast("<b>" + esc(u) + "</b> – not a FIN format (e.g. 192MB).", 3000);
+      else toast("<b>" + esc(u) + "</b> – not a FIN or zone (e.g. 192MB or 520).", 3000);
     }
+  }
+  function zoneCard(tok, its) {
+    var z3 = /^\d{3}$/.test(tok) ? tok : (tok + "000").slice(0, 3), ex = its.filter(function (x) { return x.kind !== "zone"; }).length, ap = its.length - ex;
+    var h = '<div class="stencil" style="' + (S.zoneSets[tok] ? "color:" + S.zoneSets[tok].color : "") + '">ZONE ' + esc(tok) + '</div><h2>' + its.length + ' panels in zone ' + esc(tok) + '</h2>';
+    h += '<div class="tags"><span class="tag">' + esc(D.ZONES[tok.charAt(0)] || "") + '</span><span class="tag">' + ex + ' exact / listed</span><span class="tag w">' + ap + ' approximate</span></div>';
+    h += '<p style="color:var(--mut)">Tap a panel to fly to it. “Approximate” = the panel ID and zone are public (tender), the position on the model is zone-level only.</p>';
+    h += '<div class="list">' + its.slice().sort(function (p, q) { return p.fin < q.fin ? -1 : 1; }).map(function (x) { return '<button data-go="' + esc(x.fin) + '"><b>' + esc(x.fin) + '</b><span>' + esc(x.kind === "zone" ? "approximate position" : (x.pn.name || (x.fast && x.fast.name) || "")) + '</span><em>›</em></button>'; }).join("") + '</div>';
+    h += '<h3>Source</h3>' + srcBox("SAO", "panel IDs + zones only · for training purposes") + srcBox("AH06", "major zones");
+    openSheet(h + DISC, true);
   }
   function unknownMsg(unknown, tbd) {
     var a = []; if (unknown.length) a.push("<b>" + unknown.map(esc).join(", ") + "</b>: not in the free public sources used – no position shown.");
@@ -254,7 +286,8 @@
   }
   $("#chips").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b || !api) return;
-    if (b.dataset.c) { var f = S.search.filter(function (x) { return x.item.fin === b.dataset.c; })[0]; if (f) { api.focusOne(S.search, f.item); panelCard(f.item, true); } }
+    if (b.dataset.zc) { var zs = S.zoneSets && S.zoneSets[b.dataset.zc]; if (zs) { api.focus(zs.items.map(function (it) { return {item: it, color: zs.color}; })); zoneCard(b.dataset.zc, zs.items); } }
+    else if (b.dataset.c) { var f = S.search.filter(function (x) { return x.item.fin === b.dataset.c; })[0]; if (f) { api.focusOne(S.search, f.item); panelCard(f.item, true); } }
     else if (b.dataset.z) { var u = b.dataset.z, n = D.NOPOS.filter(function (x) { return x.fin === u; })[0]; if (n) { api.engine(n.eng, n.fin + " (position TBD)"); tbdCard(n); } else { api.zone(u, u + " → zone " + u.slice(0, 3) + " (approx.)", S.search); unknownCard(u); } }
   });
 

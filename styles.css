@@ -115,3 +115,6 @@ table.kv small{color:var(--mut);display:block;font-size:10.5px;margin-top:2px}
 .seg button.on{background:var(--cy);color:#071018}
 .tog{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:13px}
 .tog input{width:20px;height:20px;accent-color:var(--cy)}
+
+.chipsrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.chipsrow button{min-height:44px;min-width:64px;padding:0 12px;border:1px solid var(--line);background:#132033;color:inherit;border-radius:10px;font-weight:800;letter-spacing:.6px;font-size:13.5px;cursor:pointer}.chipsrow .more{align-self:center;font-size:12px;color:var(--mut)}
+.list button{min-height:48px}.chip{min-height:40px}
