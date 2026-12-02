@@ -6,37 +6,34 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="theme-color" content="#0b111a">
 <title>Global Aerospace Maintenance – Hangar</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/favicon-32.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="preload" href="fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b111a'/%3E%3Cpath d='M8 40h48M14 40l6-14h24l6 14M32 18v8' stroke='%2322d3ee' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<style>
-#gate{position:fixed;inset:0;background:#0b111a;display:flex;align-items:center;justify-content:center;z-index:9999;flex-direction:column;gap:16px;font-family:Inter,system-ui,sans-serif;color:#e2e8f0}
-#gate h2{margin:0;font-size:18px;font-weight:600}
-#gate input{padding:12px 16px;border-radius:10px;border:1px solid #334155;background:#1e293b;color:#fff;font-size:16px;width:240px;text-align:center}
-#gate button{padding:12px 24px;border-radius:10px;border:0;background:#22d3ee;color:#0b111a;font-weight:600;cursor:pointer}
-#gate .err{color:#fb7185;font-size:14px;min-height:20px}
-#consCab{position:absolute;right:16px;bottom:100px;width:100px;height:150px;background:#b91c1c;border:5px solid #7f1d1d;border-radius:10px;cursor:pointer;z-index:25;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 25px rgba(0,0,0,.5);color:#fff;font-weight:700;font-size:12px;text-align:center;line-height:1.2;transition:transform .12s}
-#consCab:active{transform:scale(.96)}
-</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 <body>
-<div id="gate">
+<div id="gate" class="gate">
+  <div class="gbox">
+  <svg viewBox="0 0 64 64" width="54" height="54"><rect width="64" height="64" rx="14" fill="#0b111a"/><path d="M8 40h48M14 40l6-14h24l6 14M32 18v8" stroke="#22d3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
   <h2>Global Aerospace Maintenance</h2>
   <p>Private access</p>
   <input id="pw" type="password" placeholder="Password" autocomplete="current-password">
   <button id="unlock">Enter</button>
   <div class="err" id="err"></div>
+  </div>
 </div>
 <div id="app" style="display:none">
-  <header class="top">
-    <div class="brand"><img src="icons/logo.svg" alt="" width="34" height="34"><div><b>Global Aerospace Maintenance</b><small id="crumb">Hangar</small></div></div>
+  <header class="topbar">
     <button class="ibtn" id="btnTrain" aria-label="Training Room" style="margin-right:8px">▶</button>
+    <button class="ibtn" id="btnNew" aria-label="New aircraft" style="margin-right:8px">+</button>
     <button class="ibtn" id="btnInfo" aria-label="Sources and about">i</button>
+    <div class="crumb" id="crumb">Hangar</div>
   </header>
-  <div class="train" role="note"><span>FOR TRAINING PURPOSES ONLY</span><i>·</i><span lang="bg">САМО С ОБУЧИТЕЛНА ЦЕЛ</span></div>
-  <div class="search">
+  <div class="searchbar" id="searchbar">
     <div class="sbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
       <input id="q" type="search" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="FIN or zone: 192MB · 520 · 315AL 316AR">
       <button id="qx" class="qx hidden" aria-label="Clear">×</button></div>
@@ -53,7 +50,7 @@
 </div>
 <script>
 (function(){
-  var PASS = "Kaunas66";
+  var PASS = "1234";
   var gate = document.getElementById("gate");
   var app = document.getElementById("app");
   var pw = document.getElementById("pw");
