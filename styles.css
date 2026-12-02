@@ -1,0 +1,23 @@
+:root{--bg:#0b0f14;--panel:#111820;--line:#1e293b;--text:#e2e8f0;--mut:#94a3b8;--cy:#22d3ee;--acc:#f472b6}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;overflow:hidden}
+#stage{position:absolute;inset:0}
+main canvas{display:block!important;width:100%!important;height:100%!important;position:absolute;inset:0;touch-action:none}
+#topbar{position:absolute;top:0;left:0;right:0;height:52px;display:flex;align-items:center;padding:0 12px;background:rgba(11,15,20,.85);backdrop-filter:blur(8px);z-index:20;border-bottom:1px solid var(--line)}
+.ibtn{background:transparent;border:1px solid var(--line);color:var(--text);width:36px;height:36px;border-radius:8px;cursor:pointer;font-size:16px}
+.ibtn:hover{border-color:var(--cy)}
+#crumb{margin-left:12px;font-size:13px;color:var(--mut)}
+#searchbar{position:absolute;top:60px;left:12px;z-index:20;display:flex;gap:6px}
+#q{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:8px 12px;border-radius:8px;width:220px}
+#dock{position:absolute;bottom:0;left:0;right:0;padding:12px;background:rgba(11,15,20,.9);backdrop-filter:blur(8px);z-index:20;border-top:1px solid var(--line)}
+#sheet{position:absolute;right:0;top:0;bottom:0;width:380px;background:var(--panel);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .25s;z-index:30;overflow:auto}
+#sheet.open{transform:translateX(0)}
+#sheetBody{padding:16px}
+#consCab{position:absolute;bottom:80px;right:20px;background:#dc2626;color:#fff;padding:12px 16px;border-radius:12px;font-weight:700;text-align:center;cursor:pointer;z-index:25;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+#consCab:hover{background:#b91c1c}
+#loader{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);z-index:50}
+#loader.done{display:none}
+.disc{margin-top:20px;padding:10px;background:#1e293b;border-radius:8px;font-size:12px;color:var(--mut)}
+.grp{font-size:11px;text-transform:uppercase;color:var(--mut);margin:16px 0 6px;letter-spacing:.05em}
+.list button,.list a{display:flex;width:100%;align-items:center;gap:10px;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;padding:12px 2px;cursor:pointer;color:inherit;text-decoration:none}
+.list button:hover,.list a:hover{background:rgba(255,255,255,.04)}
